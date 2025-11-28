@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <title lang="'en">AI Makeup Consultant</title>
+    <style>
+        body{
+            background-color: rgb(236, 207, 211);
+            font-family: 'Comic Sans Ms',cursive;
+        }
+        video, canvas{
+            position: relative;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 540px;
+            height: 720px;
+            border: 10px solid #fff5e6;
+            border-radius: 20px;
+            object-fit: cover;
+        }
+        .header{
+            position: relative;
+            top: -60px;
+            left: 0%;
+            right: 0%;
+            width: 100%;
+            bottom: 570%;
+            background: #fff5e6;
+            padding: 50px 0;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        canvas{
+            display: none;
+        }
+        #snap{
+            position: absolute;
+            left: 50%;
+            top: 120%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 8px solid white;
+            background-color: #fff5e6;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #snap:hover{
+            background-color: blanchedalmond;
+        }
+        #retake{
+            position: absolute;
+            top: 120%;
+            left: 58%;
+            transform: translateX(-42%);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 8px solid white;
+            background-color: #fff5e6;
+            color: rgb(89,55,55);
+            padding: 10px 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: none;
+        }
+        #retake:hover{
+            background-color: blanchedalmond;
+        }
+        #upload{
+            position: absolute;
+            top: 120%;
+            left: 42%;
+            transform: translateX(-58%);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 8px solid white;
+            background-color: #fff5e6;
+            color: rgb(89,55,55);
+            padding: 10px 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: none;
+        }
+        #upload:hover{
+            background-color: blanchedalmond;
+        }
+        .btn{
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            display: inline-block;
+            padding: 35px 80px;
+            background-color: #fff5e6;
+            color: rgb(89, 55, 55);
+            text-decoration: none;
+            box-shadow: 0 2px 4px;
+            border-radius: 30px;
+            transition: background-color 0.03 ease;
+        }
+        .btn:hover{
+            background-color: rgb(213, 199, 222);
+            box-shadow: 2px 6px 8px;
+        }
+        .btn:active{
+            box-shadow: 0px 1px 2px;
+            transform: translateY(4px);
+        }
+        h1{
+            position: absolute;
+            color: rgb(134, 84, 84);
+            letter-spacing: 3px;
+            font-size: 75px;
+            text-align: center;
+        }
+        a{
+            position: absolute;
+            font-size: 50px;
+            color: rgb(89, 55, 55);
+            text-align: center;
+            margin-top: 25%;
+        }
+        h3{
+            position: absolute;
+            margin-top: -5%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            color: rgb(89, 55, 55);
+            text-align: center;
+        }
+        p{
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            color: rgb(89, 55, 55);
+            text-align: center;
+            margin-top: 10%;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="header" lang="en">📸 Take Picture 📸</h1>
+    <div class="camera-container">
+        <h3>click ✔️(upload) or ❌(retake) after taking picture</h3>
+        <video id="video" autoplay></video>
+        <canvas id="canvas"></canvas>
+        <button id="snap"></button>
+        <button id="retake">❌</button>
+        <button id="upload">✔️</button>
+    </div>
+    <p>
+        (click the button "Continue" after uploading the picture)
+    </p>
+    <a href="t.html" class="btn" lang="en">Continue</a>
+
+    <script>
+        const video=document.getElementById('video');
+        const canvas=document.getElementById('canvas');
+        const context=canvas.getContext('2d');
+        const snapBtn=document.getElementById('snap');
+        const retakeBtn=document.getElementById('retake');
+        const uploadBtn=document.getElementById('upload');
+        let stream;
+
+        navigator.mediaDevices.getUserMedia({video:true})
+            .then(s => {
+                stream = s;
+                video.srcObject = stream;
+                video.addEventListener('loadedmetadata',()=>{
+                    canvas.width=video.videoWidth;
+                    canvas.height=video.videoHeight;
+                })
+            })
+            .catch(err => {
+                alert("無法開啟鏡頭：" + err);
+            });
+        //shoot
+        snapBtn.addEventListener('click',()=>{
+            context.drawImage(video,0,0,canvas.width,canvas.height);
+            video.style.display='none';
+            canvas.style.display='block';
+            snapBtn.style.display='none';
+            retakeBtn.style.display='inline-block';
+            uploadBtn.style.display='inline-block';
+        })
+        //retake
+        retakeBtn.addEventListener('click',()=>{
+            canvas.style.display='none';
+            video.style.display='block';
+            retakeBtn.style.display='none';
+            uploadBtn.style.display='none';
+            snapBtn.style.display='inline-block';
+        })
+        //upload
+    </script>
+</body>
+</html>
